@@ -5,19 +5,15 @@ export default function ImagePicker({ disabled, onPick }) {
     if (file) onPick(file)
   }
 
-  const buttonClass = disabled
-    ? 'cursor-not-allowed rounded-lg bg-slate-700 px-4 py-2 text-sm font-semibold text-slate-400'
-    : 'cursor-pointer rounded-lg bg-sky-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-sky-400'
-
   return (
-    <div className="flex flex-wrap gap-3">
-      <label className={buttonClass}>
-        Choose photo
-        <input type="file" accept="image/*" className="hidden" disabled={disabled} onChange={handleChange} />
-      </label>
-      <label className={buttonClass}>
+    <div className="image-picker">
+      <label className={`button button-primary picker-button ${disabled ? 'is-disabled' : ''}`}>
         Take photo
-        <input type="file" accept="image/*" capture="environment" className="hidden" disabled={disabled} onChange={handleChange} />
+        <input type="file" accept="image/*" capture="environment" disabled={disabled} onChange={handleChange} />
+      </label>
+      <label className={`button button-secondary picker-button ${disabled ? 'is-disabled' : ''}`}>
+        Choose photo
+        <input type="file" accept="image/*" disabled={disabled} onChange={handleChange} />
       </label>
     </div>
   )

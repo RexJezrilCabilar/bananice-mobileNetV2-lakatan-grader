@@ -22,8 +22,8 @@ export default defineConfig(({ mode }) => {
           name: 'BanaNice: Lakatan Quality Classifier',
           short_name: 'Bananice',
           description: 'Offline image classifier that shows Grad-CAM heatmaps',
-          theme_color: '#0f172a',
-          background_color: '#0f172a',
+          theme_color: '#fafaf7',
+          background_color: '#fafaf7',
           display: 'standalone',
           icons: [
             { src: 'icons/pwa-192x192.png', sizes: '192x192', type: 'image/png' },

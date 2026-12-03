@@ -1,33 +1,35 @@
 import { useEffect, useRef } from 'react'
 import ImagePicker from './ImagePicker.jsx'
 
-export default function PhotoSlot({ title, photo, disabled, onPick, onError }) {
+export default function PhotoSlot({ title, photo, disabled, onPick }) {
   const canvasRef = useRef(null)
 
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas || !photo) return
-    canvas.width = 224
-    canvas.height = 224
-    canvas.getContext('2d').drawImage(photo.viewCanvas, 0, 0, 224, 224)
+    canvas.width = 448
+    canvas.height = 448
+    canvas.getContext('2d').drawImage(photo.viewCanvas, 0, 0, 448, 448)
   }, [photo])
 
   return (
-    <div className="space-y-3 rounded-xl border border-slate-700 bg-slate-900 p-4">
-      <div className="flex items-center justify-between">
-        <h2 className="text-sm font-semibold">{title}</h2>
-        <span className={photo ? 'text-xs text-emerald-300' : 'text-xs text-slate-500'}>
-          {photo ? 'Saved' : 'Not taken yet'}
-        </span>
+    <section className={`photo-card surface-card ${photo ? 'has-photo' : ''}`}>
+      <div className="photo-card-heading">
+        <h2>{title}</h2>
+        <span className={photo ? 'saved-pill' : 'not-taken-pill'}>{photo ? 'Saved' : 'Not taken yet'}</span>
       </div>
       {photo ? (
-        <canvas ref={canvasRef} className="w-full max-w-xs rounded-lg border border-slate-700" />
+        <canvas ref={canvasRef} className="photo-preview" aria-label={`${title} preview`} />
       ) : (
-        <div className="flex h-32 items-center justify-center rounded-lg border border-dashed border-slate-700 text-xs text-slate-500">
-          No photo yet
+        <div className="photo-dropzone">
+          <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z" />
+            <circle cx="12" cy="13" r="3.5" />
+          </svg>
+          <span>No photo yet</span>
         </div>
       )}
-      <ImagePicker disabled={disabled} onPick={onPick} onError={onError} />
-    </div>
+      <ImagePicker disabled={disabled} onPick={onPick} />
+    </section>
   )
 }
